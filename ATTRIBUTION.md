@@ -7,6 +7,7 @@
 | 来源 | 借鉴内容 | 仓库中是否包含来源内容 |
 |---|---|---|
 | [抖音视频 7635569309017161594](https://www.douyin.com/video/7635569309017161594) | 鼠标接近时程序化几何产生排斥、聚合或形变的可观察交互概念 | 否。仓库没有复制视频画面、音频、字幕、3D 资产、页面代码或作者未公开源码 |
+| [Vibe Coding 粒子交互 7655977569291963686](https://www.douyin.com/video/7655977569291963686) | 粒子生命体、呼吸与局部接近响应的视觉方向 | 否。仅参考公开演示中的交互方向；生命体 Shader、配色、页面和测试均为独立实现 |
 | [Blender Geometry Proximity](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/sample/geometry_proximity.html) | “距离 → 衰减 → 位移”的 Geometry Nodes 思路 | 否。仓库没有 Blender 文件、Geometry Nodes 节点组、GLB 或 Blender 源码；这是浏览器 Shader 的独立转译 |
 
 ## 主要直接依赖
@@ -26,7 +27,7 @@
 ## 本仓库原创实现
 
 - `InstancedBufferGeometry` 场域组织、实例布局和质量档位；
-- GLSL 距离、衰减、排斥、聚合、涡旋和高度计算；
+- GLSL 距离、衰减、排斥、聚合、涡旋、生命体呼吸和高度计算；
 - 指针/触控交互、参数面板、性能指标和移动端降级；
 - 页面视觉、可访问性状态、WebGL 失败回退和项目文档。
 

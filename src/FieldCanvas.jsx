@@ -41,16 +41,25 @@ const vertexShader = /* glsl */ `
     } else if (uMode < 1.5) {
       center.xz -= direction * influence * uForce * 0.62;
       center.y += sin(distanceToPointer * 3.2 - uTime * 3.0 + aPhase) * influence * uWave;
-    } else {
+    } else if (uMode < 2.5) {
       vec2 orbit = rotate2d(influence * uForce * 0.95) * fromPointer;
       center.xz = uPointer.xz + orbit;
       center.y += influence * uForce * (0.28 + 0.42 * sin(uTime * 2.4 + aPhase));
+    } else {
+      float radial = length(aOffset.xz);
+      float breath = 0.5 + 0.5 * sin(uTime * 1.35 + radial * 0.52 + aPhase * 0.22);
+      float membrane = sin(radial * 1.75 - uTime * 2.1 + aPhase) * (0.12 + uWave * 0.12);
+      center.xz *= 1.0 + breath * 0.035;
+      center.y += membrane * uMotion;
+      center.xz += direction * influence * uForce * 0.82;
+      center.y += influence * (0.4 + breath * 0.8);
     }
 
     float ambientWave = sin(length(aOffset.xz) * 0.82 - uTime * 0.72 + aPhase) * 0.045 * uWave * uMotion;
     center.y += ambientWave;
 
-    float instanceHeight = 0.48 + influence * (0.9 + uForce * 0.28);
+    float lifeHeight = uMode > 2.5 ? 0.2 * (0.5 + 0.5 * sin(uTime * 1.7 + aPhase)) : 0.0;
+    float instanceHeight = 0.48 + lifeHeight + influence * (0.9 + uForce * 0.28);
     vec3 transformed = position;
     transformed.xz *= aScale * mix(0.72, 1.28, influence);
     transformed.y *= instanceHeight;
@@ -199,6 +208,10 @@ export default function FieldCanvas({ settings, paused, quality, onPerformance, 
       uHotColor: { value: new THREE.Color('#e7ff53') },
       uFogColor: { value: new THREE.Color('#0b0c0c') },
     };
+    const normalBaseColor = new THREE.Color('#53616f');
+    const lifeBaseColor = new THREE.Color('#4b2f73');
+    const normalHotColor = new THREE.Color('#e7ff53');
+    const lifeHotColor = new THREE.Color('#68f3ff');
 
     const material = new THREE.ShaderMaterial({
       uniforms,
@@ -277,6 +290,10 @@ export default function FieldCanvas({ settings, paused, quality, onPerformance, 
       uniforms.uWave.value = THREE.MathUtils.lerp(uniforms.uWave.value, current.wave, 0.1);
       uniforms.uMode.value = current.mode;
       uniforms.uMotion.value = THREE.MathUtils.lerp(uniforms.uMotion.value, motion, 0.1);
+      const targetBase = current.mode === 3 ? lifeBaseColor : normalBaseColor;
+      const targetHot = current.mode === 3 ? lifeHotColor : normalHotColor;
+      uniforms.uBaseColor.value.lerp(targetBase, 0.06);
+      uniforms.uHotColor.value.lerp(targetHot, 0.06);
 
       camera.position.x = Math.sin(uniforms.uTime.value * 0.08) * 0.32 * motion;
       camera.lookAt(0, 0.18, 0);
