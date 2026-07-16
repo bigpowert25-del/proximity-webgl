@@ -2,7 +2,9 @@
 
 一个可运行的浏览器端几何节点等价实验。程序化实例网格在鼠标或触控点接近时，实时发生排斥、聚合或涡旋形变，并可直接调整作用半径、强度、衰减和波动。
 
-灵感来源：[抖音视频 7635569309017161594](https://www.douyin.com/video/7635569309017161594)
+> **English summary:** A GPU-instanced WebGL proximity field with repulsion, attraction, and vortex interactions.
+
+灵感来源：[抖音视频 7635569309017161594](https://www.douyin.com/video/7635569309017161594)。Geometry Nodes 思路、Three.js、GSAP、React 和字体的来源与许可边界见 [ATTRIBUTION.md](./ATTRIBUTION.md)。
 
 ## 实现说明
 
