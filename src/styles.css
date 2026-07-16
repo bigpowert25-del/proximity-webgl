@@ -277,10 +277,17 @@ input:focus-visible {
 .mode-switcher,
 .quality-switcher {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
   gap: 2px;
   padding: 3px;
   background: rgba(255, 255, 255, 0.045);
+}
+
+.mode-switcher {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.quality-switcher {
+  grid-template-columns: repeat(3, 1fr);
 }
 
 .mode-switcher {

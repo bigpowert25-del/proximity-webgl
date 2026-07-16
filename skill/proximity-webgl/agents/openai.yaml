@@ -1,0 +1,7 @@
+interface:
+  display_name: "Proximity WebGL"
+  short_description: "构建 GPU 实例化接近场、点阵形变与移动端降级交互"
+  default_prompt: "Use $proximity-webgl to build a GPU-instanced proximity field with pointer-driven deformation and mobile fallback."
+
+policy:
+  allow_implicit_invocation: true

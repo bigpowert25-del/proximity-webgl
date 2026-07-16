@@ -19,3 +19,9 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
+      - name: Validate bundled Codex Skill
+        run: |
+          test -f skill/proximity-webgl/SKILL.md
+          test -f skill/proximity-webgl/references/lifeform-recipe.md
+          ! grep -R '/Users/' skill/proximity-webgl
+          ! grep -R '\[TODO' skill/proximity-webgl

@@ -6,7 +6,7 @@ import FieldCanvas from './FieldCanvas.jsx';
 gsap.registerPlugin(ScrollTrigger);
 
 const DEFAULT_SETTINGS = {
-  mode: 0,
+  mode: 3,
   radius: 2.65,
   force: 1.9,
   falloff: 1.55,
@@ -18,6 +18,7 @@ const MODES = [
   { id: 0, name: '排斥', description: '从接近点向外推开' },
   { id: 1, name: '聚合', description: '向接近点吸附聚拢' },
   { id: 2, name: '涡旋', description: '围绕接近点旋转抬升' },
+  { id: 3, name: '生命体', description: '呼吸、扩散并对接近点产生排斥' },
 ];
 
 const CONTROL_FIELDS = [
@@ -209,7 +210,7 @@ function App() {
           PROXIMITY
         </a>
         <div className="nav-meta">
-          <span>WEBGL / GPU FIELD</span>
+          <span>SPICY LIFEFORM / GPU FIELD</span>
           <a href="#method">工作原理</a>
         </div>
       </nav>
@@ -233,13 +234,13 @@ function App() {
         </div>
 
         <div className="hero-content">
-          <p className="hero-kicker">浏览器等价几何节点实验</p>
+          <p className="hero-kicker">Spicy 粒子生命体实验</p>
           <h1 className="hero-title">
-            <span className="line">靠近一点，</span>
-            <span className="line">让秩序变形。</span>
+            <span className="line">它在呼吸，</span>
+            <span className="line">也会躲开你。</span>
           </h1>
           <p className="hero-copy">
-            最多 4,100 个程序化实例只用一次绘制。移动鼠标，实时改变距离场；切换排斥、聚合或涡旋，观察同一套几何如何产生完全不同的行为。
+            最多 4,100 个程序化实例只用一次绘制。生命体模式叠加呼吸、水波和接近排斥；也可以切回排斥、聚合或涡旋，比较同一套 GPU 场的不同性格。
           </p>
           <p className="hero-instruction"><span />移动鼠标或拖动触控点进入场域</p>
         </div>
@@ -307,8 +308,8 @@ function App() {
 
       <footer className="site-footer">
         <div>
-          <p>这个场不会记住你的路径。</p>
-          <h2>清空扰动，再来一次。</h2>
+          <p>它不会记住你的路径。</p>
+          <h2>让 Spicy 再呼吸一次。</h2>
         </div>
         <button type="button" onClick={handleReset}>
           重置场域
